@@ -5,6 +5,8 @@ from fire import Fire
 from typing import Annotated
 from pathlib import Path
 
+from .pipeline import Indexer
+
 
 max_chunk_size_type = Annotated[int, Field(ge=1)]
 query_type = Annotated[str, Field(min_length=1)]
@@ -20,7 +22,9 @@ class Main:
 
     @validate_call
     def index(self, max_chunk_size: max_chunk_size_type) -> None:
-        print(f"indexing with max_chunk_size={max_chunk_size}")
+        indexer = Indexer(max_chunk_size)
+        indexer.chunk_md_file()
+        indexer.chunk_py_file()
 
     @validate_call
     def search(self, query: query_type, k: k_type) -> None:
