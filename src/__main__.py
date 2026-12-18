@@ -6,6 +6,7 @@ from typing import Annotated
 from pathlib import Path
 
 from .pipeline import Indexer
+from .pipeline import Retriever
 
 
 max_chunk_size_type = Annotated[int, Field(ge=1)]
@@ -23,8 +24,10 @@ class Main:
     @validate_call
     def index(self, max_chunk_size: max_chunk_size_type) -> None:
         indexer = Indexer(max_chunk_size)
-        indexer.chunk_md_file()
-        indexer.chunk_py_file()
+        chunk_list = indexer.chunk_md_file()
+        retriever = Retriever(chunk_list)
+        result = retriever.retrieve("What is VLLM?", 3)
+        print(result[0])
 
     @validate_call
     def search(self, query: query_type, k: k_type) -> None:

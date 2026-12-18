@@ -4,7 +4,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter as PySplitte
 from langchain_text_splitters import MarkdownTextSplitter as MdSplitter
 from langchain_text_splitters import Language
 
-from src.model import MinimalSource
+from src.model import ExtendedSource
 
 
 class Indexer:
@@ -35,22 +35,23 @@ class Indexer:
             self,
             file: Path,
             chunk_list: list[str]
-            ) -> list[MinimalSource]:
-        source_list: list[MinimalSource] = []
+            ) -> list[ExtendedSource]:
+        source_list: list[ExtendedSource] = []
         last_index = 0
         for chunk in chunk_list:
             first_index = last_index
             last_index += len(chunk)
-            source = MinimalSource(
+            source = ExtendedSource(
                 file_path=str(file.absolute()),
                 first_character_index=first_index,
-                last_character_index=last_index - 1
+                last_character_index=last_index - 1,
+                content=chunk
             )
             source_list.append(source)
         return source_list
 
-    def chunk_md_file(self) -> list[MinimalSource]:
-        source_list: list[MinimalSource] = []
+    def chunk_md_file(self) -> list[ExtendedSource]:
+        source_list: list[ExtendedSource] = []
         for file in self._markdown_file_list:
             content = self._get_file_content(file)
             if content is None:
@@ -60,8 +61,8 @@ class Indexer:
             source_list.extend(file_source_list)
         return source_list
 
-    def chunk_py_file(self) -> list[MinimalSource]:
-        source_list: list[MinimalSource] = []
+    def chunk_py_file(self) -> list[ExtendedSource]:
+        source_list: list[ExtendedSource] = []
         for file in self._python_file_list:
             content = self._get_file_content(file)
             if content is None:

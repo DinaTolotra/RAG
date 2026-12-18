@@ -1,5 +1,5 @@
 from .answer import MinimalSearchResults, MinimalAnswer
-from .minimal_source import MinimalSource
+from .source import MinimalSource, ExtendedSource
 from .question import UnansweredQuestion, AnsweredQuestion
 from .rag_dataset import RagDataset
 from .student_search_result import StudentSearchResults
@@ -10,6 +10,7 @@ __all__ = [
     "MinimalSearchResults",
     "MinimalAnswer",
     "MinimalSource",
+    "ExtendedSource",
     "UnansweredQuestion",
     "AnsweredQuestion",
     "RagDataset",
